@@ -5,8 +5,8 @@
 **Target Academic Session:** 2027-28  
 **CBSE Affiliation No:** 2730105 | **School Code:** 85200  
 **Project Repositories:**  
-- **Source Codebase:** [GitHub: ahws-WEBSITE-code-base-](https://github.com/ayushahws-stack/ahws-WEBSITE-code-base-) (Commit: `5dcedac`)  
-- **Deploy / Live Repository:** [GitHub: ahws_WEBSITE-](https://github.com/ayushahws-stack/ahws_WEBSITE-) (Commit: `ca3ce9e`)
+- **Source Codebase:** [GitHub: ahws-WEBSITE-code-base-](https://github.com/ayushahws-stack/ahws-WEBSITE-code-base-) (Commit: `89e799b`)  
+- **Deploy / Live Repository:** [GitHub: ahws_WEBSITE-](https://github.com/ayushahws-stack/ahws_WEBSITE-) (Commit: `1aed7eb`)
 - **CI/CD Deployment:** GitHub Actions shallow-clone workflow (`.github/workflows/deploy.yml` with `fetch-depth: 1`)  
 - **Live Preview URL:** [https://ayushahws-stack.github.io/ahws_WEBSITE-/](https://ayushahws-stack.github.io/ahws_WEBSITE-/)  
 
@@ -52,7 +52,7 @@ All technical, visual, architectural, and legal requirements are 100% completed,
    - **Committee Tables:** Added `overflow-x: auto` and `min-width: 480px` container wrappers across all statutory committee tables.
    - **Curriculum SPROUT Cards & Blog:** Added 250px mobile min-height to curriculum cards and replaced lingering 25px/20px pill buttons with 6px architectural tokens.
 
-### 1.1 December 19, 2026 Production Sync (`5dcedac` / `ca3ce9e`)
+### 1.1 December 19, 2026 Production Sync (`89e799b` / `1aed7eb`)
 - **Admission Criteria & Official PHP Registration Form:** Added `/admission-criteria` (`AdmissionCriteria.jsx`) as the primary `/admission` nav entry (`Header.jsx`). Updated `/admission` (`Admission.jsx`) at `#registration-form` to embed the official PHP Registration Form (`https://ahws.edu.in/old/ahwsedu-registation.php`) with an **Open in Full Page** link; archived the custom React `RegistrationForm.jsx` to `D:\ayush bansal\WEBSITE\_ARCHIVE\RegistrationForm.backup.jsx`.
 - **Google Forms Backend Integration (`src/utils/googleForm.js`):** Wired all 6 non-registration form placements to submit via `URLSearchParams` + `fetch(..., { mode: 'no-cors', keepalive: true })` alongside WhatsApp:
   - **Quick Enquiry (`QuickEnquiryForm.jsx`):** Unified across `Home.jsx`, `FloatingEnquiry.jsx`, and `ContactUs.jsx` (`1FAIpQLScYtYi7u4514bdjnOAeMogiViWIqFQFkjgtpUoiY8sqtT13XQ`, standardized `Balvatika 1`, `Balvatika 2`, `Class 1`-`Class 12`).
@@ -60,7 +60,7 @@ All technical, visual, architectural, and legal requirements are 100% completed,
   - **Careers Apply Now (`Careers.jsx`):** `1FAIpQLSevt7PPfq78IPts5D3tClZg80xHxwc_o55FSiiLuHJce0IqBQ`.
   - **Alumni Network (`Alumni.jsx`):** `1FAIpQLSdDFnMQujxb2lcnBGjM6kHClIq7oUdrTeF_FdYjBPtUwE1__Q` (School Name field removed).
 - **360° Virtual Tour, Navigation & Content Updates:** Added `LAUNCH 360° VIRTUAL TOUR` (`https://ahwschool.dharamgraphics.in/`) in `Header.jsx` **Our Campus** dropdown above Infrastructure, added click-to-unlock scroll protection on embedded 360° iframes (`Home.jsx`, `Infrastructure.jsx`), moved **Book Vendors List** (`book-vendors-list-2026.pdf`) to `MandatoryDisclosure.jsx` and `Header.jsx` **About Us**, unified **Meet Our Wellness & Counselling Team** in `Wellbeing.jsx`, and updated textbook lists in `Curriculum.jsx`.
-- **Verified Production Build:** `eslint src --max-warnings 0` (0 errors, 0 warnings) and `vite build` (`149 modules`, `2.40s`, `assets/index-DS1G_N6Y.js`).
+- **Verified Production Build:** `eslint src --max-warnings 0` (0 errors, 0 warnings) and `vite build` (`149 modules`, `2.49s`, `assets/index-D8q75Bhr.js`).
 - **8-Pillar USP Wheel & PDF (`USPPillarsSection.jsx`):** Added interactive 8-pillar radial showcase with **Download USP PDF** (`AHWS-USPs-final.pdf`) to both `Home.jsx` (`#usp-pillars`) and `About.jsx` (`#about-usp-pillars`).
 
 ---

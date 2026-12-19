@@ -2,7 +2,7 @@
 
 > **Original Creation:** August 10, 2026  
 > **Last Updated & Verified:** December 19, 2026  
-> **Current Version:** Release 7.0 (Source `5dcedac` / Deploy `ca3ce9e`)  
+> **Current Version:** Release 7.0 (Source `89e799b` / Deploy `1aed7eb`)  
 > **Target Academic Session:** 2027-28  
 > **Affiliation:** CBSE Affiliation No. 2730105 (Valid up to 2030)  
 > **Scripts & Official Domain Guide:** See `AHWS_OFFICIAL_WEBSITE_INTEGRATION_AND_SCRIPTS_GUIDE.md` in the root handover directory.
