@@ -3,8 +3,8 @@
 
 **Document Version:** 1.0  
 **Last Updated:** December 19, 2026  
-**Source Repository (`01_WEBSITE_SOURCE`):** `https://github.com/ayushahws-stack/ahws-WEBSITE-code-base-` (Commit: `2e497f5`)  
-**Deploy Repository (`AHWS_Website_Click_And_Play v7`):** `https://github.com/ayushahws-stack/ahws_WEBSITE-` (Commit: `14d1789`)  
+**Source Repository (`01_WEBSITE_SOURCE`):** `https://github.com/ayushahws-stack/ahws-WEBSITE-code-base-` (Commit: `5dcedac`)  
+**Deploy Repository (`AHWS_Website_Click_And_Play v7`):** `https://github.com/ayushahws-stack/ahws_WEBSITE-` (Commit: `ca3ce9e`)  
 **Staging Preview URL:** `https://ayushahws-stack.github.io/ahws_WEBSITE-/`  
 **Official Production Domain:** `https://ahws.edu.in/`  
 
