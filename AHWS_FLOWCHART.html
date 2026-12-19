@@ -3,722 +3,566 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AHWS — Interactive Architecture &amp; Repository Flowchart</title>
+  <title>AHWS — Interactive Visual Flowchart (Code, Deploy &amp; Handover Repos)</title>
   <style>
     :root {
-      --navy-950: #040d1a;
-      --navy-900: #07162c;
-      --navy-800: #0b2244;
-      --navy-700: #133568;
-      --brand: #2563eb;
+      --bg-deep: #071428;
+      --bg-mid: #0e2447;
+      --bg-panel: #0b1c38;
+      --border: rgba(255, 255, 255, 0.14);
       --gold: #f5b731;
-      --gold-soft: rgba(245, 183, 49, 0.14);
-      --gold-border: rgba(245, 183, 49, 0.42);
-      --emerald: #10b981;
       --cyan: #38bdf8;
-      --bg: #eef3f9;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --border: rgba(15, 23, 42, 0.09);
-      --shadow-sm: 0 2px 8px rgba(4, 13, 26, 0.05);
-      --shadow-lg: 0 18px 45px rgba(4, 13, 26, 0.11);
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --green: #7cb342;
+      --coral: #ef5350;
+      --blue: #3b82f6;
+      --ink: #f8fafc;
+      --muted: #cbd5e1;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.08), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(245, 183, 49, 0.10), transparent 32%),
-        var(--bg);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at 20% 15%, #16376b 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
       color: var(--ink);
-      line-height: 1.5;
       min-height: 100vh;
     }
 
-    /* ── Executive Hero ── */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 48%, var(--navy-700) 100%);
-      color: #fff;
-      padding: 28px 32px 26px;
-      border-bottom: 3px solid var(--gold);
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-      background-size: 32px 32px;
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      position: relative;
-      max-width: 1320px;
-      margin: 0 auto;
-    }
-
-    .hero-top {
+    .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 12px;
+      padding: 16px 28px;
+      background: rgba(4, 12, 26, 0.72);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--gold);
     }
 
-    .badge-live {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      border: 1px solid var(--gold-border);
-      color: #fde68a;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-
-    .hero h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.4rem, 2.4vw, 1.95rem);
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
     }
 
-    .hero h1 span { color: var(--gold); }
+    .brand h1 span { color: var(--gold); }
 
-    .hero-sub {
-      margin: 0 0 18px;
-      color: #cbd5e1;
-      font-size: 0.92rem;
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
-    .hero-sub code {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fde68a;
-    }
-
-    .repo-bar {
+    .repo-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .repo-chip {
-      display: inline-flex;
-      align-items: center;
       gap: 8px;
-      padding: 8px 14px;
-      border-radius: 10px;
+    }
+
+    .repo-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
       background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #f8fafc;
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 600;
-      transition: transform 0.2s var(--ease), background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .repo-chip:hover {
-      transform: translateY(-2px);
-      background: rgba(245, 183, 49, 0.18);
-      border-color: var(--gold);
+      border: 1px solid var(--border);
       color: #fff;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
-    .repo-chip:active { transform: scale(0.98); }
-
-    .sha-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.72rem;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: rgba(0, 0, 0, 0.35);
-      color: #fde68a;
+    .repo-btn:hover {
+      background: rgba(245, 183, 49, 0.2);
+      border-color: var(--gold);
     }
 
-    /* ── Main Shell ── */
-    .shell {
+    .wrap {
       max-width: 1320px;
-      margin: 22px auto 48px;
+      margin: 20px auto 36px;
       padding: 0 20px;
     }
 
-    .toolbar {
+    .controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 18px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
-    .segmented {
+    .tabs {
       display: inline-flex;
       flex-wrap: wrap;
       gap: 6px;
-      padding: 6px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(10px);
+      padding: 5px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
     }
 
     .tab-btn {
       border: none;
       background: transparent;
       color: var(--muted);
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-size: 0.86rem;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.22s var(--ease);
+      transition: all 0.2s ease;
     }
 
-    .tab-btn:hover { color: var(--navy-900); background: rgba(15, 23, 42, 0.04); }
     .tab-btn.active {
-      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
-      color: #fde68a;
-      box-shadow: 0 4px 12px rgba(7, 22, 44, 0.22);
+      background: var(--gold);
+      color: #071428;
     }
 
-    .metrics {
+    .legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 14px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      align-items: center;
     }
 
-    .metric {
-      background: rgba(255, 255, 255, 0.88);
+    .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 12px; height: 12px; display: inline-block; }
+    .dot.circle { border-radius: 50%; background: #48a9c5; }
+    .dot.rect { border-radius: 2px; background: var(--green); }
+    .dot.diamond { transform: rotate(45deg) scale(0.82); background: var(--gold); }
+    .dot.oct { border-radius: 3px; background: var(--coral); }
+
+    .canvas-card {
+      background: linear-gradient(180deg, rgba(16, 40, 78, 0.88) 0%, rgba(9, 23, 46, 0.94) 100%);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--navy-800);
-      font-variant-numeric: tabular-nums;
-      box-shadow: var(--shadow-sm);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+      overflow-x: auto;
     }
 
-    .metric b { color: var(--brand); }
-
-    /* ── Panels ── */
-    .panel { display: none; animation: fadeUp 0.32s var(--ease); }
+    .panel { display: none; }
     .panel.active { display: block; }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    .flow-svg {
+      width: 100%;
+      min-width: 960px;
+      height: auto;
+      display: block;
     }
 
-    .board {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px;
-      box-shadow: var(--shadow-lg);
+    .arrow-path {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
-    .board-head {
+    .arrow-pulse {
+      fill: none;
+      stroke: rgba(245, 183, 49, 0.75);
+      stroke-width: 3;
+      stroke-dasharray: 8 14;
+      stroke-linecap: round;
+      animation: flowPulse 1.6s linear infinite;
+    }
+
+    @keyframes flowPulse {
+      to { stroke-dashoffset: -44; }
+    }
+
+    .svg-node {
+      cursor: pointer;
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+
+    .svg-node:hover {
+      filter: brightness(1.1) drop-shadow(0 0 12px rgba(245, 183, 49, 0.45));
+    }
+
+    .node-title {
+      font-size: 13px;
+      font-weight: 800;
+      fill: #ffffff;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    .node-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      fill: rgba(255, 255, 255, 0.92);
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    .diamond-text {
+      font-size: 12px;
+      font-weight: 800;
+      fill: #071428;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    .diamond-sub {
+      font-size: 10px;
+      font-weight: 700;
+      fill: #1e293b;
+      text-anchor: middle;
+      pointer-events: none;
+    }
+
+    .branch-label {
+      font-size: 11px;
+      font-weight: 700;
+      fill: #fde68a;
+      pointer-events: none;
+    }
+
+    .inspector {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(4, 12, 26, 0.75);
+      border: 1px solid rgba(245, 183, 49, 0.35);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 20px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
     }
 
-    .board-head h2 {
-      margin: 0;
-      font-size: 1.18rem;
-      color: var(--navy-900);
-    }
-
-    .hint {
+    .ins-title {
       font-size: 0.78rem;
-      color: var(--muted);
-      background: #f1f5f9;
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
-
-    /* ── Flow Grid & Animated Connectors ── */
-    .row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .connector-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin: 10px 0;
-    }
-
-    .flow-svg {
-      width: 260px;
-      height: 36px;
-      overflow: visible;
-    }
-
-    .flow-line {
-      stroke: var(--brand);
-      stroke-width: 2.4;
-      stroke-dasharray: 6 6;
-      fill: none;
-      animation: dashFlow 1.2s linear infinite;
-    }
-
-    .flow-line.gold { stroke: #d97706; }
-
-    @keyframes dashFlow {
-      to { stroke-dashoffset: -24; }
-    }
-
-    .connector-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--navy-700);
-      background: #e0ecff;
-      border: 1px solid rgba(37, 99, 235, 0.22);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 4px;
-    }
-
-    /* ── Interactive Cards ── */
-    .node {
-      position: relative;
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      cursor: pointer;
-      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.2s ease;
-    }
-
-    .node::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 14px;
-      bottom: 14px;
-      width: 4px;
-      border-radius: 0 4px 4px 0;
-      background: var(--navy-700);
-    }
-
-    .node.blue::before { background: var(--brand); }
-    .node.gold::before { background: var(--gold); }
-    .node.green::before { background: var(--emerald); }
-    .node.cyan::before { background: var(--cyan); }
-
-    .node:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(7, 22, 44, 0.10);
-      border-color: rgba(37, 99, 235, 0.38);
-    }
-
-    .node.selected {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(245, 183, 49, 0.25), 0 12px 28px rgba(7, 22, 44, 0.10);
-    }
-
-    .node-tag {
-      display: inline-block;
-      font-size: 0.68rem;
       font-weight: 800;
+      text-transform: uppercase;
       letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: #f1f5f9;
-      color: var(--navy-800);
-      margin-bottom: 8px;
-    }
-
-    .node.blue .node-tag { background: #dbeafe; color: #1e40af; }
-    .node.gold .node-tag { background: #fef3c7; color: #92400e; }
-    .node.green .node-tag { background: #dcfce7; color: #166534; }
-    .node.cyan .node-tag { background: #e0f2fe; color: #075985; }
-
-    .node h3 {
-      margin: 0 0 8px;
-      font-size: 1rem;
-      color: var(--navy-900);
-    }
-
-    .node ul {
-      margin: 0;
-      padding-left: 17px;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .node li {
-      margin-bottom: 4px;
-      overflow-wrap: anywhere;
-    }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.78rem;
-      background: rgba(15, 23, 42, 0.06);
-      padding: 1px 6px;
-      border-radius: 5px;
-      color: var(--navy-900);
-      overflow-wrap: anywhere;
-    }
-
-    /* ── Inspector Drawer ── */
-    .inspector {
-      margin-top: 20px;
-      padding: 16px 20px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
-      color: #f8fafc;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border: 1px solid rgba(245, 183, 49, 0.35);
-    }
-
-    .inspector-title {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
       color: var(--gold);
-      font-weight: 800;
       margin-bottom: 3px;
     }
 
-    .inspector-body {
+    .ins-body {
       font-size: 0.88rem;
       color: #e2e8f0;
     }
 
-    .inspector code {
+    .ins-body code {
       background: rgba(255, 255, 255, 0.14);
       color: #fde68a;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.82rem;
     }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="hero-top">
-        <span class="badge-live"><span class="pulse-dot"></span> Live Production Architecture • Session 2027-28</span>
-        <span class="badge-live">CBSE #2730105 • School Code 85200</span>
-      </div>
-      <h1>Academic Heights World School <span>Architecture Flowchart</span></h1>
-      <p class="hero-sub">Interactive 3-Repository Ecosystem, Build Pipeline, Scripts &amp; Official <code>ahws.edu.in</code> Integration Map</p>
-      <div class="repo-bar">
-        <a class="repo-chip" href="https://github.com/ayushahws-stack/ahws-WEBSITE-code-base-" target="_blank" rel="noopener">
-          <span>Code Repo</span><span class="sha-pill">89e799b</span>
-        </a>
-        <a class="repo-chip" href="https://github.com/ayushahws-stack/ahws_WEBSITE-" target="_blank" rel="noopener">
-          <span>Deploy Repo</span><span class="sha-pill">1aed7eb</span>
-        </a>
-        <a class="repo-chip" href="https://github.com/ayushahws-stack/ahws-HANDOVER-DOCS" target="_blank" rel="noopener">
-          <span>Handover Repo</span><span class="sha-pill">main</span>
-        </a>
-        <a class="repo-chip" href="https://ayushahws-stack.github.io/ahws_WEBSITE-/" target="_blank" rel="noopener">
-          <span>Open Live Site &nearr;</span>
-        </a>
-      </div>
+  <header class="topbar">
+    <div class="brand">
+      <h1>AHWS <span>Visual Architecture Flowchart</span></h1>
+      <p>CBSE #2730105 • School Code 85200 • Click any flowchart shape to inspect exact files, scripts &amp; URLs</p>
+    </div>
+    <div class="repo-links">
+      <a class="repo-btn" href="https://github.com/ayushahws-stack/ahws-WEBSITE-code-base-" target="_blank" rel="noopener">Code Repo (89e799b)</a>
+      <a class="repo-btn" href="https://github.com/ayushahws-stack/ahws_WEBSITE-" target="_blank" rel="noopener">Deploy Repo (1aed7eb)</a>
+      <a class="repo-btn" href="https://github.com/ayushahws-stack/ahws-HANDOVER-DOCS" target="_blank" rel="noopener">Handover Repo</a>
+      <a class="repo-btn" href="https://ayushahws-stack.github.io/ahws_WEBSITE-/" target="_blank" rel="noopener">Live Site &nearr;</a>
     </div>
   </header>
 
-  <main class="shell">
-    <div class="toolbar">
-      <div class="segmented" role="tablist">
+  <main class="wrap">
+    <div class="controls">
+      <div class="tabs">
         <button class="tab-btn active" onclick="showTab('e2e', this)">1. End-to-End 3-Repo Flow</button>
-        <button class="tab-btn" onclick="showTab('code', this)">2. Code Repo (23 Routes &amp; Scripts)</button>
-        <button class="tab-btn" onclick="showTab('handover', this)">3. Handover Repo</button>
+        <button class="tab-btn" onclick="showTab('code', this)">2. Code Repo Flow</button>
+        <button class="tab-btn" onclick="showTab('handover', this)">3. Handover Repo Flow</button>
       </div>
-      <div class="metrics">
-        <span class="metric"><b>3</b> Repos Synced</span>
-        <span class="metric"><b>23</b> Routes</span>
-        <span class="metric"><b>4</b> Google Forms</span>
-        <span class="metric"><b>8</b> USP Pillars</span>
-        <span class="metric"><b>178</b> Active Images</span>
+      <div class="legend">
+        <span class="leg-item"><span class="dot circle"></span> Start / Entry</span>
+        <span class="leg-item"><span class="dot rect"></span> Process / Module</span>
+        <span class="leg-item"><span class="dot diamond"></span> Decision / Router</span>
+        <span class="leg-item"><span class="dot oct"></span> Live Endpoint / Output</span>
       </div>
     </div>
 
-    <!-- TAB 1: END-TO-END -->
-    <section id="tab-e2e" class="panel active">
-      <div class="board">
-        <div class="board-head">
-          <h2>End-to-End Build, Deployment &amp; Official Domain Integration</h2>
-          <span class="hint">Click any node to inspect details below</span>
-        </div>
+    <div class="canvas-card">
+      <!-- TAB 1: END-TO-END 3-REPO FLOW -->
+      <section id="tab-e2e" class="panel active">
+        <svg class="flow-svg" viewBox="0 0 1120 420" role="img" aria-label="End-to-End 3-Repo Flowchart">
+          <defs>
+            <marker id="arrW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 9 5 L 0 9 z" fill="#ffffff" />
+            </marker>
+          </defs>
 
-        <div class="row">
-          <div class="node blue selected" onclick="inspectNode(this, 'Code Repository (01_WEBSITE_SOURCE)', 'React 18 + Vite 5 source at commit <code>89e799b</code>. Linted with <code>eslint src --max-warnings 0</code> and built into <code>dist/assets/index-D8q75Bhr.js</code>.')">
-            <span class="node-tag">1. Source Code</span>
-            <h3>ahws-WEBSITE-code-base-</h3>
-            <ul>
-              <li>Local: <code>01_WEBSITE_SOURCE</code></li>
-              <li>React 18 + Vite 5 + React Router v6</li>
-              <li><code>npm run lint</code> &rarr; 0 errors/warnings</li>
-              <li><code>npm run build</code> &rarr; 149 modules (2.49s)</li>
-            </ul>
-          </div>
+          <!-- Orthogonal Arrows -->
+          <path class="arrow-path" d="M 150 210 L 222 210" marker-end="url(#arrW)" />
+          <path class="arrow-path" d="M 390 210 L 456 210" marker-end="url(#arrW)" />
+          <!-- Top Branch -->
+          <path class="arrow-path" d="M 550 135 L 550 85 L 652 85" marker-end="url(#arrW)" />
+          <path class="arrow-path" d="M 830 85 L 912 85" marker-end="url(#arrW)" />
+          <!-- Middle/Bottom Branch -->
+          <path class="arrow-path" d="M 640 210 L 652 210" marker-end="url(#arrW)" />
+          <path class="arrow-path" d="M 830 210 L 912 210" marker-end="url(#arrW)" />
+          <!-- Bottom Branch -->
+          <path class="arrow-path" d="M 550 285 L 550 335 L 652 335" marker-end="url(#arrW)" />
+          <path class="arrow-path" d="M 830 335 L 912 335" marker-end="url(#arrW)" />
 
-          <div class="node gold" onclick="inspectNode(this, 'Deploy Repository (AHWS_Website_Click_And_Play v7)', 'Compiled <code>dist/</code> mirrored via <code>robocopy /MIR</code> at commit <code>1aed7eb</code>. Served live by GitHub Pages with <code>404.html</code> SPA fallback.')">
-            <span class="node-tag">2. Static Deploy Mirror</span>
-            <h3>ahws_WEBSITE-</h3>
-            <ul>
-              <li>Local: <code>AHWS_Website_Click_And_Play v7</code></li>
-              <li>Bundle: <code>assets/index-D8q75Bhr.js</code></li>
-              <li>GitHub Actions Run #210: <code>success</code></li>
-              <li>URL: <code>ayushahws-stack.github.io/ahws_WEBSITE-/</code></li>
-            </ul>
-          </div>
+          <!-- Animated pulse overlay -->
+          <path class="arrow-pulse" d="M 150 210 L 222 210 M 390 210 L 456 210 M 550 135 L 550 85 L 652 85 M 830 85 L 912 85 M 640 210 L 652 210 M 830 210 L 912 210 M 550 285 L 550 335 L 652 335 M 830 335 L 912 335" />
 
-          <div class="node green" onclick="inspectNode(this, 'Handover Repository (02_HANDOVER_DOCS final)', 'Contains <code>README.md</code>, <code>AHWS_FLOWCHART.html</code>, XML blueprint, step-by-step scripts guide, and pruned active assets only.')">
-            <span class="node-tag">3. Handover &amp; Docs</span>
-            <h3>ahws-HANDOVER-DOCS</h3>
-            <ul>
-              <li>Local: <code>02_HANDOVER_DOCS final</code></li>
-              <li><code>AHWS_OFFICIAL_WEBSITE_INTEGRATION_AND_SCRIPTS_GUIDE.md</code></li>
-              <li><code>AHWS_REPOSITORIES_ARCHITECTURE_FLOWCHART.xml</code></li>
-              <li>Pruned to 158+ active images &amp; 30+ PDFs</li>
-            </ul>
-          </div>
-        </div>
+          <text class="branch-label" x="562" y="75">Deploy Build</text>
+          <text class="branch-label" x="562" y="325">Archive Docs</text>
 
-        <div class="connector-wrap">
-          <span class="connector-label">Live Website Connects Directly To Official Domain &amp; External Backends</span>
-          <svg class="flow-svg" viewBox="0 0 260 36" aria-hidden="true">
-            <path class="flow-line" d="M 130 2 L 130 34" />
-            <path class="flow-line gold" d="M 40 2 C 40 20, 130 14, 130 34" />
-            <path class="flow-line gold" d="M 220 2 C 220 20, 130 14, 130 34" />
-          </svg>
-        </div>
+          <!-- Node 1: Circle Start -->
+          <g class="svg-node" onclick="setIns('Code Repo (01_WEBSITE_SOURCE)', 'React 18 + Vite 5 source at commit <code>89e799b</code> on <code>ahws-WEBSITE-code-base-</code>. Contains 23 pages, <code>googleForm.js</code>, and <code>USPPillarsSection.jsx</code>.')">
+            <circle cx="88" cy="210" r="62" fill="#48a9c5" stroke="#bae6fd" stroke-width="2" />
+            <text class="node-title" x="88" y="204">Code Repo</text>
+            <text class="node-sub" x="88" y="222">01_WEBSITE_SOURCE</text>
+          </g>
 
-        <div class="row">
-          <div class="node cyan" onclick="inspectNode(this, 'Official PHP Registration & Payment', 'Embedded on <code>/admission#registration-form</code> via iframe + Open in Full Page link to <code>https://ahws.edu.in/old/ahwsedu-registation.php</code>.')">
-            <span class="node-tag">Official PHP Form</span>
-            <h3>ahws.edu.in Registration</h3>
-            <ul>
-              <li><code>ahwsedu-registation.php</code></li>
-              <li>Handles student uploads &amp; payment gateway</li>
-              <li>Whitelisted in <code>index.html</code> CSP</li>
-            </ul>
-          </div>
+          <!-- Node 2: Green Process -->
+          <g class="svg-node" onclick="setIns('Lint & Vite Production Build', 'Runs <code>npm run lint</code> (0 warnings) and <code>npm run build</code> (149 modules, 2.49s) outputting <code>dist/assets/index-D8q75Bhr.js</code>.')">
+            <rect x="230" y="158" width="160" height="104" rx="6" fill="#7cb342" stroke="#dcedc8" stroke-width="2" />
+            <text class="node-title" x="310" y="198">Lint &amp; Vite Build</text>
+            <text class="node-sub" x="310" y="218">149 modules (2.49s)</text>
+            <text class="node-sub" x="310" y="235">dist/index-D8q75Bhr.js</text>
+          </g>
 
-          <div class="node blue" onclick="inspectNode(this, '4 Google Forms (src/utils/googleForm.js)', 'Submits <code>URLSearchParams</code> via <code>fetch(..., { mode: no-cors, keepalive: true })</code> alongside WhatsApp <code>+91 8860455000</code>.')">
-            <span class="node-tag">Google Forms + WhatsApp</span>
-            <h3>4 Live Form Pipelines</h3>
-            <ul>
-              <li>Quick Enquiry (Home, Floating, Contact)</li>
-              <li>Schedule Your Tour (Topbar, Nav, URL trigger)</li>
-              <li>Careers Apply Now &amp; Alumni Network</li>
-            </ul>
-          </div>
+          <!-- Node 3: Gold Diamond Decision -->
+          <g class="svg-node" onclick="setIns('Distribution & Sync Router', '<code>robocopy /MIR</code> syncs <code>dist/</code> to Deploy Repo (<code>ahws_WEBSITE-</code>), while Handover Repo (<code>ahws-HANDOVER-DOCS</code>) archives guides, XML &amp; active assets.')">
+            <polygon points="550,135 640,210 550,285 460,210" fill="#f5b731" stroke="#fef3c7" stroke-width="2" />
+            <text class="diamond-text" x="550" y="205">Route</text>
+            <text class="diamond-sub" x="550" y="222">Target?</text>
+          </g>
 
-          <div class="node gold" onclick="inspectNode(this, '360° Tour, Parent Portal & Official PDFs', 'Interactive 360° campus tour (click-to-unlock scroll), 360° App portal, Book Vendors List PDF, and <code>AHWS-USPs-final.pdf</code>.')">
-            <span class="node-tag">Portals &amp; Interactive Media</span>
-            <h3>360° Tour, App &amp; PDFs</h3>
-            <ul>
-              <li>360° Tour: <code>ahwschool.dharamgraphics.in</code></li>
-              <li>360° App &amp; Fees: <code>ah5000.skeducations.com</code></li>
-              <li><code>book-vendors-list-2026.pdf</code> &amp; <code>AHWS-USPs-final.pdf</code></li>
-            </ul>
-          </div>
-        </div>
+          <!-- Top Branch: Deploy Repo -> Live GitHub Pages -->
+          <g class="svg-node" onclick="setIns('Deploy Repo (ahws_WEBSITE-)', 'Mirrored static output at commit <code>1aed7eb</code>. GitHub Actions Run #210 deployed cleanly.')">
+            <rect x="660" y="36" width="170" height="98" rx="6" fill="#7cb342" stroke="#dcedc8" stroke-width="2" />
+            <text class="node-title" x="745" y="75">Deploy Repo</text>
+            <text class="node-sub" x="745" y="94">ahws_WEBSITE-</text>
+            <text class="node-sub" x="745" y="111">Commit: 1aed7eb</text>
+          </g>
 
-        <div class="inspector" id="inspector-e2e">
-          <div>
-            <div class="inspector-title">Selected Node: Code Repository (01_WEBSITE_SOURCE)</div>
-            <div class="inspector-body">React 18 + Vite 5 source at commit <code>89e799b</code>. Linted with <code>eslint src --max-warnings 0</code> and built into <code>dist/assets/index-D8q75Bhr.js</code>.</div>
-          </div>
+          <g class="svg-node" onclick="setIns('GitHub Pages Live Site', 'Serving <code>https://ayushahws-stack.github.io/ahws_WEBSITE-/</code> (HTTP 200) with <code>404.html</code> SPA fallback.')">
+            <polygon points="945,32 1035,32 1068,65 1068,105 1035,138 945,138 912,105 912,65" fill="#ef5350" stroke="#fecaca" stroke-width="2" />
+            <text class="node-title" x="990" y="78">GitHub Pages</text>
+            <text class="node-sub" x="990" y="96">Live Preview</text>
+            <text class="node-sub" x="990" y="112">HTTP 200 OK</text>
+          </g>
+
+          <!-- Middle Branch: Official Domain & Google Forms -->
+          <g class="svg-node" onclick="setIns('Live Form & Backend Connectors', '<code>src/utils/googleForm.js</code> posts to 4 Google Forms + WhatsApp; <code>Admission.jsx</code> embeds <code>ahwsedu-registation.php</code>.')">
+            <rect x="660" y="161" width="170" height="98" rx="6" fill="#3b82f6" stroke="#bfdbfe" stroke-width="2" />
+            <text class="node-title" x="745" y="198">Live Connectors</text>
+            <text class="node-sub" x="745" y="216">googleForm.js + PHP</text>
+            <text class="node-sub" x="745" y="233">360° Tour + WhatsApp</text>
+          </g>
+
+          <g class="svg-node" onclick="setIns('Official Backends (ahws.edu.in)', 'Connects to <code>https://ahws.edu.in/old/ahwsedu-registation.php</code>, 4 Google Sheets, <code>ahwschool.dharamgraphics.in</code>, and <code>ah5000.skeducations.com</code>.')">
+            <polygon points="945,157 1035,157 1068,190 1068,230 1035,263 945,263 912,230 912,190" fill="#ef5350" stroke="#fecaca" stroke-width="2" />
+            <text class="node-title" x="990" y="203">ahws.edu.in</text>
+            <text class="node-sub" x="990" y="220">&amp; Google Sheets</text>
+            <text class="node-sub" x="990" y="236">Live Data</text>
+          </g>
+
+          <!-- Bottom Branch: Handover Repo -->
+          <g class="svg-node" onclick="setIns('Handover Repo (ahws-HANDOVER-DOCS)', 'Contains <code>README.md</code>, <code>AHWS_FLOWCHART.html</code>, XML blueprint, Scripts Integration Guide, and pruned active assets.')">
+            <rect x="660" y="286" width="170" height="98" rx="6" fill="#7cb342" stroke="#dcedc8" stroke-width="2" />
+            <text class="node-title" x="745" y="324">Handover Repo</text>
+            <text class="node-sub" x="745" y="342">02_HANDOVER_DOCS</text>
+            <text class="node-sub" x="745" y="359">Docs + Active Assets</text>
+          </g>
+
+          <g class="svg-node" onclick="setIns('Handover Docs Published', 'Hosted at <code>https://github.com/ayushahws-stack/ahws-HANDOVER-DOCS</code> with 30+ active PDFs and 158+ active images.')">
+            <polygon points="945,282 1035,282 1068,315 1068,355 1035,388 945,388 912,355 912,315" fill="#ef5350" stroke="#fecaca" stroke-width="2" />
+            <text class="node-title" x="990" y="328">ahws-HANDOVER</text>
+            <text class="node-sub" x="990" y="345">Docs &amp; Scripts</text>
+            <text class="node-sub" x="990" y="361">Guide Ready</text>
+          </g>
+        </svg>
+      </section>
+
+      <!-- TAB 2: CODE REPO FLOW -->
+      <section id="tab-code" class="panel">
+        <svg class="flow-svg" viewBox="0 0 1120 420" role="img" aria-label="Code Repository Flowchart">
+          <defs>
+            <marker id="arrW2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 9 5 L 0 9 z" fill="#ffffff" />
+            </marker>
+          </defs>
+
+          <path class="arrow-path" d="M 150 210 L 222 210" marker-end="url(#arrW2)" />
+          <path class="arrow-path" d="M 390 210 L 456 210" marker-end="url(#arrW2)" />
+          <path class="arrow-path" d="M 550 135 L 550 85 L 652 85" marker-end="url(#arrW2)" />
+          <path class="arrow-path" d="M 830 85 L 912 85" marker-end="url(#arrW2)" />
+          <path class="arrow-path" d="M 640 210 L 652 210" marker-end="url(#arrW2)" />
+          <path class="arrow-path" d="M 830 210 L 912 210" marker-end="url(#arrW2)" />
+          <path class="arrow-path" d="M 550 285 L 550 335 L 652 335" marker-end="url(#arrW2)" />
+          <path class="arrow-path" d="M 830 335 L 912 335" marker-end="url(#arrW2)" />
+          <path class="arrow-pulse" d="M 150 210 L 222 210 M 390 210 L 456 210 M 550 135 L 550 85 L 652 85 M 830 85 L 912 85 M 640 210 L 652 210 M 830 210 L 912 210 M 550 285 L 550 335 L 652 335 M 830 335 L 912 335" />
+
+          <g class="svg-node" onclick="setIns('index.html & 404.html Entry', 'Loads CSP rules, Schema.org JSON-LD, SPA redirect decoder, and mounts <code>src/main.jsx</code>.')">
+            <circle cx="88" cy="210" r="62" fill="#48a9c5" stroke="#bae6fd" stroke-width="2" />
+            <text class="node-title" x="88" y="204">index.html</text>
+            <text class="node-sub" x="88" y="222">CSP + 404.html</text>
+          </g>
+
+          <g class="svg-node" onclick="setIns('App.jsx & Global Overlays', 'Mounts <code>Header</code>, <code>Footer</code>, <code>FloatingEnquiry</code> (480px/92vh), <code>WhatsAppWidget</code>, <code>SEO</code>, and <code>GlobalImageLightbox</code>.')">
+            <rect x="230" y="158" width="160" height="104" rx="6" fill="#7cb342" stroke="#dcedc8" stroke-width="2" />
+            <text class="node-title" x="310" y="196">App.jsx Router</text>
+            <text class="node-sub" x="310" y="215">Global Overlays</text>
+            <text class="node-sub" x="310" y="232">23 Routes</text>
+          </g>
+
+          <g class="svg-node" onclick="setIns('Module & Route Dispatcher', 'Routes traffic across Core/Admissions pages, Academics/Campus pages, and Google Form scripts.')">
+            <polygon points="550,135 640,210 550,285 460,210" fill="#f5b731" stroke="#fef3c7" stroke-width="2" />
+            <text class="diamond-text" x="550" y="205">Route</text>
+            <text class="diamond-sub" x="550" y="222">Module?</text>
+          </g>
+
+          <!-- Top: Core & Admissions -->
+          <g class="svg-node" onclick="setIns('Core & Admissions Pages', '<code>Home.jsx</code>, <code>About.jsx</code> (both include <code>USPPillarsSection.jsx</code> 25s/30s), <code>AdmissionCriteria.jsx</code> (primary ADMISSION nav), <code>Admission.jsx</code>.')">
+            <rect x="660" y="36" width="170" height="98" rx="6" fill="#7cb342" stroke="#dcedc8" stroke-width="2" />
+            <text class="node-title" x="745" y="75">Core &amp; Admission</text>
+            <text class="node-sub" x="745" y="94">Home, About, Criteria</text>
+            <text class="node-sub" x="745" y="111">USP Wheel (25s/30s)</text>
+          </g>
+
+          <g class="svg-node" onclick="setIns('Official PHP Registration & USP PDF', '<code>/admission#registration-form</code> embeds <code>ahwsedu-registation.php</code>; USP Wheel downloads <code>AHWS-USPs-final.pdf</code>.')">
+            <polygon points="945,32 1035,32 1068,65 1068,105 1035,138 945,138 912,105 912,65" fill="#ef5350" stroke="#fecaca" stroke-width="2" />
+            <text class="node-title" x="990" y="78">PHP Reg &amp;</text>
+            <text class="node-sub" x="990" y="96">USP PDF</text>
+            <text class="node-sub" x="990" y="112">ahws.edu.in</text>
+          </g>
+
+          <!-- Middle: Academics, Wellbeing & Campus -->
+          <g class="svg-node" onclick="setIns('Academics, Wellbeing & Campus', '<code>Curriculum.jsx</code>, <code>BeyondCurriculum.jsx</code>, unified <code>Wellbeing.jsx</code>, <code>Infrastructure.jsx</code>, <code>Gallery.jsx</code>, <code>MandatoryDisclosure.jsx</code>.')">
+            <rect x="660" y="161" width="170" height="98" rx="6" fill="#3b82f6" stroke="#bfdbfe" stroke-width="2" />
+            <text class="node-title" x="745" y="198">Campus &amp; Academics</text>
+            <text class="node-sub" x="745" y="216">Curriculum, Wellbeing</text>
+            <text class="node-sub" x="745" y="233">Infra &amp; Disclosures</text>
+          </g>
+
+          <g class="svg-node" onclick="setIns('360° Virtual Tour & Active Assets', '<code>ahwschool.dharamgraphics.in</code> (click-to-unlock scroll), 178 active images, and 30+ active PDFs.')">
+            <polygon points="945,157 1035,157 1068,190 1068,230 1035,263 945,263 912,230 912,190" fill="#ef5350" stroke="#fecaca" stroke-width="2" />
+            <text class="node-title" x="990" y="203">360° Tour &amp;</text>
+            <text class="node-sub" x="990" y="220">178 Images</text>
+            <text class="node-sub" x="990" y="236">30+ PDFs</text>
+          </g>
+
+          <!-- Bottom: Forms & Scripts -->
+          <g class="svg-node" onclick="setIns('Forms & Shared Class Constants', '<code>QuickEnquiryForm.jsx</code>, <code>CampusVisitCTA.jsx</code>, <code>Careers.jsx</code>, <code>Alumni.jsx</code> using <code>CLASS_OPTIONS</code> and <code>googleForm.js</code>.')">
+            <rect x="660" y="286" width="170" height="98" rx="6" fill="#7cb342" stroke="#dcedc8" stroke-width="2" />
+            <text class="node-title" x="745" y="324">Forms &amp; Scripts</text>
+            <text class="node-sub" x="745" y="342">googleForm.js</text>
+            <text class="node-sub" x="745" y="359">classes.js</text>
+          </g>
+
+          <g class="svg-node" onclick="setIns('4 Google Forms + WhatsApp', 'Submits live <code>entry.*</code> payloads via <code>URLSearchParams</code> + <code>keepalive: true</code> to 4 Google Forms + WhatsApp.')">
+            <polygon points="945,282 1035,282 1068,315 1068,355 1035,388 945,388 912,355 912,315" fill="#ef5350" stroke="#fecaca" stroke-width="2" />
+            <text class="node-title" x="990" y="328">4 Google Forms</text>
+            <text class="node-sub" x="990" y="345">+ WhatsApp</text>
+            <text class="node-sub" x="990" y="361">Live Sync</text>
+          </g>
+        </svg>
+      </section>
+
+      <!-- TAB 3: HANDOVER REPO FLOW -->
+      <section id="tab-handover" class="panel">
+        <svg class="flow-svg" viewBox="0 0 1120 420" role="img" aria-label="Handover Repository Flowchart">
+          <defs>
+            <marker id="arrW3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 9 5 L 0 9 z" fill="#ffffff" />
+            </marker>
+          </defs>
+
+          <path class="arrow-path" d="M 150 210 L 222 210" marker-end="url(#arrW3)" />
+          <path class="arrow-path" d="M 390 210 L 456 210" marker-end="url(#arrW3)" />
+          <path class="arrow-path" d="M 550 135 L 550 85 L 652 85" marker-end="url(#arrW3)" />
+          <path class="arrow-path" d="M 830 85 L 912 85" marker-end="url(#arrW3)" />
+          <path class="arrow-path" d="M 640 210 L 652 210" marker-end="url(#arrW3)" />
+          <path class="arrow-path" d="M 830 210 L 912 210" marker-end="url(#arrW3)" />
+          <path class="arrow-path" d="M 550 285 L 550 335 L 652 335" marker-end="url(#arrW3)" />
+          <path class="arrow-path" d="M 830 335 L 912 335" marker-end="url(#arrW3)" />
+          <path class="arrow-pulse" d="M 150 210 L 222 210 M 390 210 L 456 210 M 550 135 L 550 85 L 652 85 M 830 85 L 912 85 M 640 210 L 652 210 M 830 210 L 912 210 M 550 285 L 550 335 L 652 335 M 830 335 L 912 335" />
+
+          <g class="svg-node" onclick="setIns('Handover Repo Root (README.md)', 'Entry point at <code>https://github.com/ayushahws-stack/ahws-HANDOVER-DOCS</code> with links to all 3 repos, XML, and this flowchart.')">
+            <circle cx="88" cy="210" r="62" fill="#48a9c5" stroke="#bae6fd" stroke-width="2" />
+            <text class="node-title" x="88" y="204">README.md</text>
+            <text class="node-sub" x="88" y="222">Repo Entry</text>
+          </g>
+
+          <g class="svg-node" onclick="setIns('Index & XML Blueprint', '<code>00_HANDOVER_INDEX.md</code> (v7.0) + <code>AHWS_REPOSITORIES_ARCHITECTURE_FLOWCHART.xml</code> + <code>AHWS_FLOWCHART.html</code>.')">
+            <rect x="230" y="158" width="160" height="104" rx="6" fill="#7cb342" stroke="#dcedc8" stroke-width="2" />
+            <text class="node-title" x="310" y="196">Index &amp; XML</text>
+            <text class="node-sub" x="310" y="215">00_HANDOVER_INDEX</text>
+            <text class="node-sub" x="310" y="232">Architecture XML</text>
+          </g>
+
+          <g class="svg-node" onclick="setIns('Handover Package Router', 'Organizes deliverables into Integration/Scripts Guides, Audits/WordPress/SEO packages, and Pruned Active Assets.')">
+            <polygon points="550,135 640,210 550,285 460,210" fill="#f5b731" stroke="#fef3c7" stroke-width="2" />
+            <text class="diamond-text" x="550" y="205">Package</text>
+            <text class="diamond-sub" x="550" y="222">Folder?</text>
+          </g>
+
+          <g class="svg-node" onclick="setIns('Scripts & Official Domain Guides', '<code>AHWS_OFFICIAL_WEBSITE_INTEGRATION_AND_SCRIPTS_GUIDE.md</code> + <code>AHWS_MASTER_WEBSITE_LINKS_DIRECTORY.md</code> + <code>DEVELOPER_IMPLEMENTATION_PLAN.md</code>.')">
+            <rect x="660" y="36" width="170" height="98" rx="6" fill="#7cb342" stroke="#dcedc8" stroke-width="2" />
+            <text class="node-title" x="745" y="75">Scripts &amp; Links</text>
+            <text class="node-sub" x="745" y="94">Integration Guide</text>
+            <text class="node-sub" x="745" y="111">Links Directory</text>
+          </g>
+
+          <g class="svg-node" onclick="setIns('ahws.edu.in Cutover Ready', 'Step-by-step instructions for every Google Form, PHP iframe, 360° Tour, and Apache <code>.htaccess</code>.')">
+            <polygon points="945,32 1035,32 1068,65 1068,105 1035,138 945,138 912,105 912,65" fill="#ef5350" stroke="#fecaca" stroke-width="2" />
+            <text class="node-title" x="990" y="78">ahws.edu.in</text>
+            <text class="node-sub" x="990" y="96">Cutover</text>
+            <text class="node-sub" x="990" y="112">Playbook</text>
+          </g>
+
+          <g class="svg-node" onclick="setIns('01_, 02_, 03_ & 04_ Folders', 'Audit Reports, WordPress Blueprint &amp; CSS, SEO Strategy &amp; 365 Blog Topics, and Data Trackers.')">
+            <rect x="660" y="161" width="170" height="98" rx="6" fill="#3b82f6" stroke="#bfdbfe" stroke-width="2" />
+            <text class="node-title" x="745" y="198">01_ to 04_ Docs</text>
+            <text class="node-sub" x="745" y="216">Audits, WP, SEO</text>
+            <text class="node-sub" x="745" y="233">&amp; Media Trackers</text>
+          </g>
+
+          <g class="svg-node" onclick="setIns('Verification & SEO Sign-Off', '100% synced to source <code>89e799b</code> and deploy <code>1aed7eb</code> with zero secrets or unused bloat.')">
+            <polygon points="945,157 1035,157 1068,190 1068,230 1035,263 945,263 912,230 912,190" fill="#ef5350" stroke="#fecaca" stroke-width="2" />
+            <text class="node-title" x="990" y="203">Verified</text>
+            <text class="node-sub" x="990" y="220">Handover</text>
+            <text class="node-sub" x="990" y="236">Sign-Off</text>
+          </g>
+
+          <g class="svg-node" onclick="setIns('07_ALL_WEBSITE_ASSETS', 'Pruned to active assets only: 158+ active images, 30+ active PDFs (including <code>AHWS-USPs-final.pdf</code>), logos, and SEO root files.')">
+            <rect x="660" y="286" width="170" height="98" rx="6" fill="#7cb342" stroke="#dcedc8" stroke-width="2" />
+            <text class="node-title" x="745" y="324">07_ALL_ASSETS</text>
+            <text class="node-sub" x="745" y="342">Active PDFs &amp; Logos</text>
+            <text class="node-sub" x="745" y="359">Active Images Only</text>
+          </g>
+
+          <g class="svg-node" onclick="setIns('Clean Production Asset Bundle', 'Zero unused images (763 removed) and zero unused docs (81 removed).')">
+            <polygon points="945,282 1035,282 1068,315 1068,355 1035,388 945,388 912,355 912,315" fill="#ef5350" stroke="#fecaca" stroke-width="2" />
+            <text class="node-title" x="990" y="328">Active-Only</text>
+            <text class="node-sub" x="990" y="345">Assets</text>
+            <text class="node-sub" x="990" y="361">Bundle</text>
+          </g>
+        </svg>
+      </section>
+
+      <div class="inspector">
+        <div>
+          <div class="ins-title" id="insTitle">Selected Node: Click any shape in the flowchart</div>
+          <div class="ins-body" id="insBody">Select a circle, rectangle, diamond, or octagon above to inspect its exact repository path, scripts, and connected URLs.</div>
         </div>
       </div>
-    </section>
-
-    <!-- TAB 2: CODE REPO -->
-    <section id="tab-code" class="panel">
-      <div class="board">
-        <div class="board-head">
-          <h2>Code Repository Internals (ahws-WEBSITE-code-base-)</h2>
-          <span class="hint">Entry, Overlays, Scripts &amp; 23 Pages</span>
-        </div>
-
-        <div class="row">
-          <div class="node blue" onclick="inspectNode(this, 'Entry, CSP & SPA Router', '<code>index.html</code> enforces CSP and injects School JSON-LD; <code>App.jsx</code> mounts <code>BrowserRouter basename=/ahws_WEBSITE-/</code>.', 'inspector-code')">
-            <span class="node-tag">Bootstrap &amp; Security</span>
-            <h3>index.html &rarr; main.jsx &rarr; App.jsx</h3>
-            <ul>
-              <li>CSP meta tag (Google Forms, <code>ahws.edu.in</code>, 360° Tour)</li>
-              <li><code>public/404.html</code> + inline history decoder</li>
-              <li><code>SEO.jsx</code> via <code>react-helmet-async</code></li>
-            </ul>
-          </div>
-
-          <div class="node gold" onclick="inspectNode(this, 'Global Overlays', 'Mounted once in <code>App.jsx</code> across every route: Header, Footer, FloatingEnquiry (480px/92vh), WhatsAppWidget, BackToTop, Lightbox.', 'inspector-code')">
-            <span class="node-tag">Global Components</span>
-            <h3>Navigation &amp; Floating Tools</h3>
-            <ul>
-              <li><code>Header.jsx</code> (ADMISSION &rarr; <code>/admission-criteria</code>)</li>
-              <li><code>Footer.jsx</code> (Quick Links + <code>/privacy-policy</code>)</li>
-              <li><code>FloatingEnquiry.jsx</code> + <code>WhatsAppWidget.jsx</code></li>
-              <li><code>GlobalImageLightbox.jsx</code> + <code>ScrollToTop</code></li>
-            </ul>
-          </div>
-
-          <div class="node green" onclick="inspectNode(this, 'Scripts & Interactive Components', '<code>googleForm.js</code>, <code>classes.js</code>, <code>CampusVisitCTA.jsx</code>, and <code>USPPillarsSection.jsx</code> (25s Overview / 30s per USP + PDF download).', 'inspector-code')">
-            <span class="node-tag">Scripts &amp; Utilities</span>
-            <h3>Forms, Classes &amp; 8-Pillar Wheel</h3>
-            <ul>
-              <li><code>src/utils/googleForm.js</code> (4 form endpoints)</li>
-              <li><code>src/constants/classes.js</code> (<code>CLASS_OPTIONS</code>)</li>
-              <li><code>USPPillarsSection.jsx</code> (25s / 30s auto-rotate)</li>
-              <li><code>CampusVisitCTA.jsx</code> (<code>?schedule-tour=1</code>)</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="connector-wrap">
-          <span class="connector-label">23 Production Routes Mapped in src/App.jsx</span>
-          <svg class="flow-svg" viewBox="0 0 260 36" aria-hidden="true">
-            <path class="flow-line" d="M 130 2 L 130 34" />
-          </svg>
-        </div>
-
-        <div class="row">
-          <div class="node" onclick="inspectNode(this, 'Core & Admissions Routes', 'Home &amp; About both embed the interactive 8-Pillar USP Wheel; Admission Criteria is the primary nav landing page.', 'inspector-code')">
-            <h3>Core &amp; Admissions</h3>
-            <ul>
-              <li><code>/</code> &rarr; <code>Home.jsx</code></li>
-              <li><code>/about</code> &rarr; <code>About.jsx</code></li>
-              <li><code>/admission-criteria</code> &rarr; <code>AdmissionCriteria.jsx</code></li>
-              <li><code>/admission</code> &rarr; <code>Admission.jsx</code></li>
-              <li><code>/fee-structure</code> &rarr; <code>FeeStructure.jsx</code></li>
-            </ul>
-          </div>
-          <div class="node" onclick="inspectNode(this, 'Academics & Campus Routes', 'Includes unified Wellness &amp; Counselling team in <code>Wellbeing.jsx</code> and click-to-unlock 360° Tour in <code>Infrastructure.jsx</code>.', 'inspector-code')">
-            <h3>Academics &amp; Campus</h3>
-            <ul>
-              <li><code>/curriculum</code>, <code>/academics</code> &rarr; <code>Curriculum.jsx</code></li>
-              <li><code>/beyond-curriculum</code> &rarr; <code>BeyondCurriculum.jsx</code></li>
-              <li><code>/we-teach-life</code> &rarr; <code>WeTeachLife.jsx</code></li>
-              <li><code>/well-being</code> &rarr; <code>Wellbeing.jsx</code></li>
-              <li><code>/infrastructure</code>, <code>/gallery</code></li>
-            </ul>
-          </div>
-          <div class="node" onclick="inspectNode(this, 'Disclosures & Engagement Routes', 'Book Vendors List lives in Mandatory Disclosure; Careers &amp; Alumni submit directly to Google Forms.', 'inspector-code')">
-            <h3>Disclosures &amp; Engagement</h3>
-            <ul>
-              <li><code>/mandatory-disclosure</code>, <code>/committees</code></li>
-              <li><code>/tc-database</code>, <code>/results</code>, <code>/faqs</code>, <code>/blog</code></li>
-              <li><code>/careers</code>, <code>/alumni</code>, <code>/contact</code>, <code>/privacy-policy</code></li>
-              <li><code>/events</code>, <code>/notice-board</code> &rarr; <code>PageUnavailable.jsx</code></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="inspector" id="inspector-code">
-          <div>
-            <div class="inspector-title">Code Repository Inspector</div>
-            <div class="inspector-body">Click any module or route group above to inspect its implementation role.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: HANDOVER REPO -->
-    <section id="tab-handover" class="panel">
-      <div class="board">
-        <div class="board-head">
-          <h2>Handover Repository Structure (ahws-HANDOVER-DOCS)</h2>
-          <span class="hint">Pruned, Verified &amp; Synced</span>
-        </div>
-
-        <div class="row">
-          <div class="node gold" onclick="inspectNode(this, 'Root Guides & Flowcharts', '<code>README.md</code>, <code>AHWS_FLOWCHART.html</code>, <code>AHWS_REPOSITORIES_ARCHITECTURE_FLOWCHART.xml</code>, <code>00_HANDOVER_INDEX.md</code>, and the step-by-step scripts guide.', 'inspector-handover')">
-            <span class="node-tag">Root Documentation</span>
-            <h3>Master Guides &amp; Blueprints</h3>
-            <ul>
-              <li><code>README.md</code> + <code>AHWS_FLOWCHART.html</code></li>
-              <li><code>AHWS_REPOSITORIES_ARCHITECTURE_FLOWCHART.xml</code></li>
-              <li><code>00_HANDOVER_INDEX.md</code> (v7.0)</li>
-              <li><code>AHWS_OFFICIAL_WEBSITE_INTEGRATION_AND_SCRIPTS_GUIDE.md</code></li>
-              <li><code>AHWS_MASTER_WEBSITE_LINKS_DIRECTORY.md</code></li>
-            </ul>
-          </div>
-
-          <div class="node blue" onclick="inspectNode(this, '01_ & 02_ Folders', 'Executive verification reports, gap analysis, WordPress recreation blueprint, page copy, and CSS stylesheets.', 'inspector-handover')">
-            <span class="node-tag">01_ &amp; 02_ Folders</span>
-            <h3>Audits &amp; WordPress Package</h3>
-            <ul>
-              <li><code>01_EXECUTIVE_AND_AUDIT_REPORTS/</code></li>
-              <li><code>AHWS_Codebase_Verification_Report.md</code></li>
-              <li><code>02_WORDPRESS_DEVELOPER_PACKAGE/</code></li>
-              <li><code>WORDPRESS_RECREATION_BLUEPRINT.md</code> &amp; CSS</li>
-            </ul>
-          </div>
-
-          <div class="node green" onclick="inspectNode(this, '03_, 04_ & 07_ Folders', 'SEO strategy, 365 blog topics, media trackers, and pruned active-only assets (158+ images, 30+ PDFs, USP PDF, sitemap/robots/llms).', 'inspector-handover')">
-            <span class="node-tag">03_, 04_ &amp; 07_ Folders</span>
-            <h3>SEO, Trackers &amp; Active Assets</h3>
-            <ul>
-              <li><code>03_SEO_AND_MARKETING_STRATEGY/</code></li>
-              <li><code>04_MEDIA_AND_DATA_ASSETS/</code></li>
-              <li><code>07_ALL_WEBSITE_ASSETS/documents/</code> (incl. <code>AHWS-USPs-final.pdf</code>)</li>
-              <li><code>07_ALL_WEBSITE_ASSETS/images/</code> &amp; <code>seo_and_root_files/</code></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="inspector" id="inspector-handover">
-          <div>
-            <div class="inspector-title">Handover Repository Inspector</div>
-            <div class="inspector-body">Click any folder card above to inspect its contents.</div>
-          </div>
-        </div>
-      </div>
-    </section>
+    </div>
   </main>
 
   <script>
@@ -729,17 +573,9 @@
       btn.classList.add('active');
     }
 
-    function inspectNode(el, title, htmlDesc, targetId) {
-      var panel = el.closest('.panel');
-      if (panel) {
-        panel.querySelectorAll('.node').forEach(function (n) { n.classList.remove('selected'); });
-      }
-      el.classList.add('selected');
-      var box = document.getElementById(targetId || 'inspector-e2e');
-      if (box) {
-        box.querySelector('.inspector-title').textContent = 'Selected Node: ' + title;
-        box.querySelector('.inspector-body').innerHTML = htmlDesc;
-      }
+    function setIns(title, html) {
+      document.getElementById('insTitle').textContent = 'Selected Node: ' + title;
+      document.getElementById('insBody').innerHTML = html;
     }
   </script>
 </body>
