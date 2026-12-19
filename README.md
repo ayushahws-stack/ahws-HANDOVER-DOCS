@@ -2,6 +2,11 @@
 
 > **Architecture Specification XML (Start Here):** [`AHWS_REPOSITORIES_ARCHITECTURE_FLOWCHART.xml`](./AHWS_REPOSITORIES_ARCHITECTURE_FLOWCHART.xml) — Complete machine-readable map of the Code Repository, Deploy Repository, Handover Repository, routes, scripts, Google Form endpoints, and active assets.
 
+### Repository Links
+- **Code Repository (Source):** [https://github.com/ayushahws-stack/ahws-WEBSITE-code-base-](https://github.com/ayushahws-stack/ahws-WEBSITE-code-base-) (`main` | Commit `89e799b`)
+- **Deploy Repository (Compiled Build):** [https://github.com/ayushahws-stack/ahws_WEBSITE-](https://github.com/ayushahws-stack/ahws_WEBSITE-) (`main` | Commit `1aed7eb` | Live: [https://ayushahws-stack.github.io/ahws_WEBSITE-/](https://ayushahws-stack.github.io/ahws_WEBSITE-/))
+- **Handover Repository (Docs & Active Assets):** [https://github.com/ayushahws-stack/ahws-HANDOVER-DOCS](https://github.com/ayushahws-stack/ahws-HANDOVER-DOCS) (`main`)
+
 ---
 
 ## 1. End-to-End 3-Repository & Official Domain Flowchart

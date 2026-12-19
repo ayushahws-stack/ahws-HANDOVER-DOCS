@@ -4,6 +4,11 @@
     <Institution name="Academic Heights World School (AHWS)" location="SD-QD Block, Near TV Tower, Opp. Metro Pillar No: 319, Pitampura, Delhi - 110034" />
     <OfficialDomain url="https://ahws.edu.in/" />
     <LiveStagingUrl url="https://ayushahws-stack.github.io/ahws_WEBSITE-/" />
+    <Repositories>
+      <Repo role="Code Repository (Source)" name="ahws-WEBSITE-code-base-" url="https://github.com/ayushahws-stack/ahws-WEBSITE-code-base-" branch="main" commit="89e799b" />
+      <Repo role="Deploy Repository (Compiled Build)" name="ahws_WEBSITE-" url="https://github.com/ayushahws-stack/ahws_WEBSITE-" branch="main" commit="1aed7eb" liveUrl="https://ayushahws-stack.github.io/ahws_WEBSITE-/" />
+      <Repo role="Handover Repository (Docs &amp; Assets)" name="ahws-HANDOVER-DOCS" url="https://github.com/ayushahws-stack/ahws-HANDOVER-DOCS" branch="main" />
+    </Repositories>
   </Overview>
 
   <!-- ===================================================================== -->
