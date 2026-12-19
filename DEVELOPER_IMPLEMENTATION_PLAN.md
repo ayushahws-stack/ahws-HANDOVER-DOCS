@@ -22,8 +22,8 @@ This **Developer Implementation Plan** provides an exhaustive technical referenc
   - `--text-dark: #0F172A` (Slate Dark)
   - `--background-light: #F8FAFC` (Off-white Neutral)
 - **Deployment Environments:**
-  - **Source Codebase:** [GitHub: ahws-WEBSITE-code-base-](https://github.com/ayushahws-stack/ahws-WEBSITE-code-base-) (Commit: `2430646`)
-  - **Deploy Repository:** [GitHub: ahws_WEBSITE-](https://github.com/ayushahws-stack/ahws_WEBSITE-) (Commit: `8a5e6fe`)
+  - **Source Codebase:** [GitHub: ahws-WEBSITE-code-base-](https://github.com/ayushahws-stack/ahws-WEBSITE-code-base-) (Commit: `2e497f5`)
+  - **Deploy Repository:** [GitHub: ahws_WEBSITE-](https://github.com/ayushahws-stack/ahws_WEBSITE-) (Commit: `14d1789`)
   - **Integration & Scripts Guide:** See `AHWS_OFFICIAL_WEBSITE_INTEGRATION_AND_SCRIPTS_GUIDE.md` for step-by-step instructions on connecting `src/utils/googleForm.js`, `Admission.jsx` (`ahwsedu-registation.php`), `https://ahwschool.dharamgraphics.in/`, SPA routing (`404.html` / `.htaccess`), and `ahws.edu.in` domain cutover.
   - **Automated CI/CD:** GitHub Actions automated shallow-clone deployment (`.github/workflows/deploy.yml` with `fetch-depth: 1`)
   - **Live Preview URL:** [https://ayushahws-stack.github.io/ahws_WEBSITE-/](https://ayushahws-stack.github.io/ahws_WEBSITE-/)
