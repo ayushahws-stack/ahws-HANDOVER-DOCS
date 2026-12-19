@@ -70,6 +70,8 @@ All technical, visual, architectural, and legal requirements are 100% completed,
 ```
 02_HANDOVER_DOCS/
 │
+├── README.md # Repository landing page with XML blueprint link & detailed Mermaid flowcharts
+├── AHWS_REPOSITORIES_ARCHITECTURE_FLOWCHART.xml # Machine-readable XML map of Code, Deploy & Handover repos
 ├── 00_HANDOVER_INDEX.md # Master navigation dashboard & file catalog (this document)
 ├── AHWS_OFFICIAL_WEBSITE_INTEGRATION_AND_SCRIPTS_GUIDE.md # Step-by-step guide to connect all scripts & official ahws.edu.in domain
 ├── DEVELOPER_IMPLEMENTATION_PLAN.md # Master developer implementation plan & execution roadmap
