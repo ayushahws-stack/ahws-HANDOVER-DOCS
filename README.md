@@ -1,6 +1,7 @@
 # Academic Heights World School (AHWS) — Official Handover & Repository Architecture
 
-> **Architecture Specification XML (Start Here):** [`AHWS_REPOSITORIES_ARCHITECTURE_FLOWCHART.xml`](./AHWS_REPOSITORIES_ARCHITECTURE_FLOWCHART.xml) — Complete machine-readable map of the Code Repository, Deploy Repository, Handover Repository, routes, scripts, Google Form endpoints, and active assets.
+> **Interactive Visual Flowchart (Open in Browser):** [`AHWS_FLOWCHART.html`](./AHWS_FLOWCHART.html) (or preview via [HTMLPreview](https://htmlpreview.github.io/?https://github.com/ayushahws-stack/ahws-HANDOVER-DOCS/blob/main/AHWS_FLOWCHART.html))  
+> **Architecture Specification XML:** [`AHWS_REPOSITORIES_ARCHITECTURE_FLOWCHART.xml`](./AHWS_REPOSITORIES_ARCHITECTURE_FLOWCHART.xml) — Machine-readable map of all 3 repositories, routes, scripts, Google Form endpoints, and active assets.
 
 ### Repository Links
 - **Code Repository (Source):** [https://github.com/ayushahws-stack/ahws-WEBSITE-code-base-](https://github.com/ayushahws-stack/ahws-WEBSITE-code-base-) (`main` | Commit `89e799b`)
