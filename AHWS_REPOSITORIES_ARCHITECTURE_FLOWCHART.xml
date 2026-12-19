@@ -34,12 +34,12 @@
         <Route path="/" component="src/pages/Home.jsx" sections="Hero + QuickEnquiryForm, AnnouncementTicker, Stats, World-Class Facilities + 360 Virtual Tour iframe, Experience AHWS Firsthand, Why Choose AHWS, Uniqueness Defined, USPPillarsSection (#usp-pillars), A Day at AHWS, Voices of AHWS (7 YouTube Shorts), Campus Gallery Preview" />
         <Route path="/about" component="src/pages/About.jsx" sections="Leadership with Vision, Our Journey, Why Choose AHWS, USPPillarsSection (#about-usp-pillars), 360 Mobile App" />
         <Route path="/admission-criteria" component="src/pages/AdmissionCriteria.jsx" primaryNavTarget="ADMISSION" sections="Admission Schedule 2027-28, Points Criteria, Registration Guidelines, Required Documents, Undertaking" />
-        <Route path="/admission" component="src/pages/Admission.jsx" anchor="#registration-form" embeds="https://ahws.edu.in/old/ahwsedu-registation.php" features="Official PHP Registration & Payment iframe + Open in Full Page button, Transport, Admission Steps, FAQs" />
+        <Route path="/admission" component="src/pages/Admission.jsx" anchor="#registration-form" embeds="https://ahws.edu.in/old/ahwsedu-registation.php" features="Official PHP Registration &amp; Payment iframe + Open in Full Page button, Transport, Admission Steps, FAQs" />
         <Route path="/fee-structure" component="src/pages/FeeStructure.jsx" portalLink="https://ah5000.skeducations.com/" />
-        <Route path="/curriculum" alias="/academics" component="src/pages/Curriculum.jsx" sections="SPROUT Framework, Balvatika 1 & 2 Themes, NEP 5+3+3+4 Stages, Class-wise Textbooks (Balvatika 1-3, Classes 1-10)" />
+        <Route path="/curriculum" alias="/academics" component="src/pages/Curriculum.jsx" sections="SPROUT Framework, Balvatika 1 &amp; 2 Themes, NEP 5+3+3+4 Stages, Class-wise Textbooks (Balvatika 1-3, Classes 1-10)" />
         <Route path="/beyond-curriculum" component="src/pages/BeyondCurriculum.jsx" sections="Co-Scholastic, Decode Startup, Language Lab, 9-Sport Portfolio" />
         <Route path="/we-teach-life" component="src/pages/WeTeachLife.jsx" />
-        <Route path="/well-being" component="src/pages/Wellbeing.jsx" sections="Unified Meet Our Wellness & Counselling Team (Profiles, Parent/Learner Sessions, Support Pillars)" />
+        <Route path="/well-being" component="src/pages/Wellbeing.jsx" sections="Unified Meet Our Wellness &amp; Counselling Team (Profiles, Parent/Learner Sessions, Support Pillars)" />
         <Route path="/infrastructure" alias="/facilities" component="src/pages/Infrastructure.jsx" embeds="https://ahwschool.dharamgraphics.in/" features="360 Virtual Tour with click-to-unlock scroll protection, Labs, Library, Sports, Safety" />
         <Route path="/gallery" redirectFrom="/campus" component="src/pages/Gallery.jsx" assetBase="./WEBSITE GALLERY/{folder}/{image}" />
         <Route path="/results" component="src/pages/Results.jsx" />
@@ -86,7 +86,7 @@
   </DeployRepository>
 
   <!-- ===================================================================== -->
-  <!-- 3. HANDOVER REPOSITORY (DOCUMENTATION & ACTIVE ASSETS)                -->
+  <!-- 3. HANDOVER REPOSITORY (DOCUMENTATION &amp; ACTIVE ASSETS)                -->
   <!-- ===================================================================== -->
   <HandoverRepository name="ahws-HANDOVER-DOCS" localPath="D:\ayush bansal\WEBSITE\02_HANDOVER_DOCS final" url="https://github.com/ayushahws-stack/ahws-HANDOVER-DOCS" branch="main" commit="b99be39">
     <RootFiles>
